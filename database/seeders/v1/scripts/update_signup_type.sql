@@ -1,0 +1,1 @@
+UPDATE users SET `signup_type` = 'phone_number' WHERE `email` IS NULL AND `phone_number` IS NOT NULL;

@@ -1,0 +1,15 @@
+image: python:3.7 # or any other image with SSH client installed
+
+pipelines:
+  branches:
+    master:
+      - step:
+          name: Deploy to EC2 - Release Branch
+          script:
+            - ssh $RELEASE_USER@$RELEASE_IP_ADDRESS "cd /var/www/api/ww-api &&  git pull https://umar-malik-cto:${GIT_PASSWORD}@bitbucket.org/mubashr1/ww-api.git master && php artisan optimize:clear"
+
+    develop:
+      - step:
+          name: Deploy to EC2 - develop Branch
+          script:
+            - ssh $RELEASE_USER@$RELEASE_IP_ADDRESS "cd /var/www/api/ww-dev-api &&  git pull https://umar-malik-cto:${GIT_PASSWORD}@bitbucket.org/mubashr1/ww-api.git develop && php artisan optimize:clear"
